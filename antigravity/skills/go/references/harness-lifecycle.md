@@ -50,7 +50,7 @@ Generate to `harness-format.md`:
 1. If a CLAUDE.md or AGENTS.md exists, back each one up to `.dryforge/backup/`, review it
    critically, propose the disposition to the user, and rewrite only approved content.
 2. The whole `docs/` structure (all files).
-3. CLAUDE.md / AGENTS.md (identical content).
+3. AGENTS.md (never CLAUDE.md).
 4. A module AGENTS.md per implemented module.
 
 Map the Foundation to files per `foundation-format.md` (domain → business-rules; technical →
@@ -71,7 +71,7 @@ architecture + security + standards + operations; identity → the entry-point o
 6. status.md every cycle; engineering-notes.md gets non-obvious facts found while implementing;
    decisions/ gets this cycle's trade-off decisions (only if they meet the criterion); findings.md
    updated on find/resolve.
-7. A new module → create its AGENTS.md **and** update the navigation tree in CLAUDE.md / AGENTS.md.
+7. A new module → create its AGENTS.md **and** update the navigation tree in AGENTS.md.
 
 **Delta is bidirectional.** Also verify this cycle's change hasn't invalidated an existing statement
 elsewhere — updating stale content matters as much as adding new content.

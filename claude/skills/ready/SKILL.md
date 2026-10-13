@@ -65,7 +65,7 @@ where the input came from. The 3-doc contract is in `references/output-format.md
   and cross-check the artifact). Large projects are kept affordable by ORIENT's selective cheap-map
   reading, not by delegation.
 - **Harness-aware, two modes (cycle is the only branch).** The entry branches on **one** fact:
-  `.dryforge/status.json`. **Delta** (present): load the harness (`CLAUDE.md` / `AGENTS.md` + `docs/`)
+  `.dryforge/status.json`. **Delta** (present): load the harness (`AGENTS.md` + `docs/`)
   as project context and don't re-ask what it answers — but do **not** resolve an input↔harness
   conflict in ORIENT; detection is DECOMPOSE's, the question is ELICIT's. **First cycle** (absent):
   no harness; ELICIT force-loads the foundation references. ready never learns the `docs/` structure —
@@ -158,8 +158,8 @@ questions are ELICIT's. Everything ORIENT produces is *context*, not a conclusio
    - **Large input.** "Load raw" means *preserve the original losslessly and keep it quotable*, not
      paste a huge file into live context. For large/multi-file input, keep an **index and read
      section-by-section** — don't kill signal by summarizing, but don't ingest it all at once either.
-3. **Branch on the cycle.** `.dryforge/status.json` present → **delta**: load the harness (`CLAUDE.md`
-   / `AGENTS.md` + `docs/`) as project context — *load only*; do not ask or resolve an input↔harness
+3. **Branch on the cycle.** `.dryforge/status.json` present → **delta**: load the harness
+   (`AGENTS.md` + `docs/`) as project context — *load only*; do not ask or resolve an input↔harness
    conflict here (DECOMPOSE catches it, ELICIT asks it). Absent → **first cycle**: no harness; ELICIT
    will force-load the foundation refs.
    - **Safety guard (no marker but a harness on disk).** If `status.json` is absent but a dryforge

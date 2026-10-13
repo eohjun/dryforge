@@ -6,7 +6,7 @@ authority** — what each file is, what it must contain, the bar its content mus
 is created and updated. It carries the rules, not the design rationale.
 
 The harness is the project-lifetime layer, distinct from the per-task 3-doc. It occupies the
-platform harness paths (`CLAUDE.md` / `AGENTS.md`), so every agent working the project — dryforge
+agent entry path (`AGENTS.md`), so every agent working the project — dryforge
 or not — operates inside it. It is a **durable project constraint** (the project's discipline and
 memory), not ground truth: an active task's spec works *within* the harness, never overrides it
 silently — a conflict is escalated to the user (see "Conflict" below).
@@ -35,8 +35,7 @@ category that *does* apply is a hollow shell — a defect.
 
 ```
 project-root/
-├── CLAUDE.md                     ← Claude Code entry point
-├── AGENTS.md                     ← agent entry point (identical content to CLAUDE.md)
+├── AGENTS.md                     ← entry point for every agent (no CLAUDE.md)
 ├── docs/
 │   ├── architecture.md           ← system composition
 │   ├── business-rules.md         ← domain logic
@@ -103,9 +102,11 @@ satisfy this with structural box-filling — drive content density in prose.
 (Current *project* state — "cycle 1 built the catalog" in status.md — is fine; commentary about a
 *document's* own maturity, purpose, or origin is not.)
 
-## Entry point — CLAUDE.md / AGENTS.md
+## Entry point — AGENTS.md
 
-Two files, **identical content**, different platform. Write both together, byte-for-byte the same.
+One file, `AGENTS.md`, read by every agent. **Never create `CLAUDE.md`**: Claude Code reads
+`AGENTS.md` only when no `CLAUDE.md` exists, and a `CLAUDE.md` anywhere in the tree makes it ignore
+every `AGENTS.md`, module ones included. Codex reads only `AGENTS.md`.
 
 Must contain:
 - **Project overview** — what this project is, its scale, and who it is for, in 2–3 lines. Lets an
@@ -113,7 +114,7 @@ Must contain:
   an agent that doesn't know the project's scale and character will introduce technology that
   doesn't fit it, or over-engineer a single feature.
 - **Navigation tree** — show the **whole harness** as a single project-root directory tree:
-  `CLAUDE.md` / `AGENTS.md`, the `docs/` subtree, **and the module `AGENTS.md` at their actual
+  the root `AGENTS.md`, the `docs/` subtree, **and the module `AGENTS.md` at their actual
   directories** — each path annotated with an arrow + a one-line role. A **tree** (`├──` / `└──`),
   **never** a table, a flat list, or just the `docs/` subtree with modules tacked on flat below — one
   coherent tree so structure + purpose register at a glance.
@@ -146,7 +147,7 @@ Handling an existing entry file (CLAUDE.md / AGENTS.md): (1) back up each one th
 dryforge document each piece belongs in, drop what the new `docs/` already covers, and
 improve/re-state what is worth keeping; (3) present the review to the user (what went where, what
 was dropped and why) and get approval; (4) rewrite into the dryforge structure (approved content
-only).
+only). An existing `CLAUDE.md` is folded into `AGENTS.md` and removed once approved; its backup stays.
 
 ## docs/ file specs
 
@@ -361,7 +362,7 @@ self-resolve; the user always decides.
 
 ### First creation (the first `go` cycle's wrap-up, or `migration`)
 - Generate the whole `docs/` structure (all files).
-- Generate CLAUDE.md / AGENTS.md.
+- Generate AGENTS.md (never CLAUDE.md).
 - Generate module AGENTS.md (per identified module).
 - If a CLAUDE.md or AGENTS.md exists, back it up and rewrite (see entry-point handling).
 

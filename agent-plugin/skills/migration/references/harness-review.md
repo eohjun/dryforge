@@ -36,7 +36,7 @@ cross-cutting quality bar:
   use the project's plain terms. It describes the project, not the document. ("dryforge" is a reliable
   sweep; for "harness" use judgment — a project's own *test* harness is legitimate, labeling the doc
   layer a harness is not.)
-- **Entry-point navigation is one whole-harness tree** — CLAUDE.md/AGENTS.md show the navigation as a
+- **Entry-point navigation is one whole-harness tree** — AGENTS.md shows the navigation as a
   single project-root directory tree (`├──`/`└──`) covering the entry files + `docs/` + module
   `AGENTS.md` at their dirs; flag a table, a flat list, or a docs-only tree with modules tacked on.
 - **No baked scope-freeze in any doc** — flag *any* doc that writes planned-but-unbuilt scope (a
@@ -68,7 +68,7 @@ that reads as generic boilerplate, restates what code shows, or fills a section 
 ## Dimension 3 — completeness (required files present)
 
 - All `docs/` files exist (the 7 core + tracking: status.md, decisions/index.md, findings.md).
-- CLAUDE.md and AGENTS.md both exist, with **identical content**.
+- The root AGENTS.md exists and no CLAUDE.md exists anywhere in the tree.
 - An AGENTS.md exists for every identified module (module-identification heuristic in
   harness-format.md). A missing module AGENTS.md for a real module is a defect.
 - An empty file is correct only when its category genuinely doesn't apply; an empty file for an
