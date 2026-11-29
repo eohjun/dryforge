@@ -6,7 +6,7 @@ description: >
   and never merges on its own. Use when the user invokes the `go` skill after `ready`. Requires
   git.
 disable-model-invocation: true
-allowed-tools: Read, Edit, Write, Bash, Grep, Glob, Agent, AskUserQuestion
+allowed-tools: Read, Grep, Glob
 ---
 
 # go

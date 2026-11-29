@@ -1,3 +1,7 @@
+---
+trigger: always_on
+---
+
 # Dryforge invocation boundary
 
 Only invoke a dryforge skill when the user explicitly enters that skill's dryforge slash command.

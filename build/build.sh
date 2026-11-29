@@ -53,35 +53,29 @@ SKILLS=""
 for d in "$SRC"/*/; do [ -d "$d" ] && SKILLS="$SKILLS $(basename "$d")"; done
 [ -n "$SKILLS" ] || { echo "FAILED: src/skills is empty" >&2; exit 1; }
 
-# Per-skill allowed-tools for the Claude build. All three add Agent: ready dispatches the
-# intent-completeness + 3-doc-gate subagents, go dispatches implementers/reviewers, and migration
-# dispatches the final independent harness REVIEW subagent. bash 3.2 — no assoc arrays.
-claude_tools() {
-  case "$1" in
-    migration|ready|go) echo "Read, Edit, Write, Bash, Grep, Glob, Agent, AskUserQuestion" ;;
-  esac
-}
-
 # ── Claude → ./claude ───────────────────────────────────────────────────────
+# The Claude skills pre-approve only the read tools (Read, Grep, Glob), so a skill reads its own
+# references without a prompt. allowed-tools only pre-approves tools for the invoking turn; every
+# other tool stays callable under the user's own permission settings, and Anthropic's plugin
+# directory refuses pre-approval beyond Read/Grep/Glob/LS from unverified publishers.
 echo "=== build: claude ==="
-mkdir -p "$OUT/claude/.claude-plugin"
+mkdir -p "$OUT/claude/.claude-plugin" "$OUT/claude/assets"
 cp -R "$SRC" "$OUT/claude/skills"
 for s in $SKILLS; do
-  TOOLS="$(claude_tools "$s")"
-  [ -n "$TOOLS" ] || { echo "FAILED: missing Claude tool mapping for skill: $s" >&2; exit 1; }
-  INJECT=$'disable-model-invocation: true\nallowed-tools: '"$TOOLS" \
+  INJECT=$'disable-model-invocation: true\nallowed-tools: Read, Grep, Glob' \
     perl -0777 -i -pe 'BEGIN{$j=$ENV{INJECT}} s/\A(---\n.*?\n)---\n/$1$j\n---\n/s' \
     "$OUT/claude/skills/$s/SKILL.md"
 done
 # guard ②: assert the injection actually landed (perl substitution can no-op silently)
 for s in $SKILLS; do
   f="$OUT/claude/skills/$s/SKILL.md"
-  if [ "$(grep -c '^disable-model-invocation: true$' "$f")" -ne 1 ] || [ "$(grep -c '^allowed-tools: ' "$f")" -ne 1 ]; then
+  if [ "$(grep -c '^disable-model-invocation: true$' "$f")" -ne 1 ] || [ "$(grep -c '^allowed-tools: Read, Grep, Glob$' "$f")" -ne 1 ]; then
     echo "FAILED: Claude frontmatter injection failed for skill: $s" >&2
     exit 1
   fi
 done
 cp "$PLAT/claude/plugin.json" "$OUT/claude/.claude-plugin/plugin.json"
+cp "$PLAT/claude/icon.png" "$OUT/claude/assets/icon.png"
 cp "$PLAT/claude/LICENSE" "$OUT/claude/"
 
 # ── Codex → ./codex/plugin ──────────────────────────────────────────────────

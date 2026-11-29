@@ -6,7 +6,7 @@ description: >
   points agents already read. Use when the user invokes the `migration` skill on an existing
   project. Requires git.
 disable-model-invocation: true
-allowed-tools: Read, Edit, Write, Bash, Grep, Glob, Agent, AskUserQuestion
+allowed-tools: Read, Grep, Glob
 ---
 
 # migration

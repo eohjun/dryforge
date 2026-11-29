@@ -5,7 +5,7 @@ description: >
   spec, or a mix — reads the project first, asks only what is yours to decide, and writes your
   intent down for you to approve. Use when the user invokes the `ready` skill. Requires git.
 disable-model-invocation: true
-allowed-tools: Read, Edit, Write, Bash, Grep, Glob, Agent, AskUserQuestion
+allowed-tools: Read, Grep, Glob
 ---
 
 # ready

@@ -406,6 +406,8 @@ def validate_antigravity_package(root: Path) -> None:
     )
     if any(phrase not in rule_text for phrase in required_phrases):
         raise VerificationError("Antigravity invocation rule is missing the manual-only contract")
+    if frontmatter(rule).get("trigger") != "always_on":
+        raise VerificationError("Antigravity invocation rule must declare trigger: always_on")
     print(f"OK Antigravity package ({len(generated_names)} skills + invocation rule)")
 
 
@@ -449,6 +451,41 @@ def validate_licenses(root: Path) -> None:
     print(f"OK license copies ({len(copies)})")
 
 
+def png_size(path: Path) -> tuple[int, int]:
+    data = path.read_bytes()[:24]
+    if len(data) < 24 or data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        raise VerificationError(f"not a PNG image: {path}")
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+def validate_claude_package(root: Path) -> None:
+    package = root / "claude"
+    skills = package / "skills"
+    discovered = sorted(path for path in skills.iterdir() if path.is_dir()) if skills.is_dir() else []
+    if not discovered:
+        raise VerificationError("Claude package has no skills")
+    for skill in discovered:
+        values = frontmatter(skill / "SKILL.md")
+        if values.get("name") != skill.name:
+            raise VerificationError(f"Claude skill name does not match directory: {skill.name}")
+        if values.get("disable-model-invocation") != "true":
+            raise VerificationError(f"Claude skill is not manual-only: {skill.name}")
+        tools = {tool.strip() for tool in values.get("allowed-tools", "").split(",") if tool.strip()}
+        if not tools <= {"Read", "Grep", "Glob", "LS"}:
+            raise VerificationError(f"Claude skill pre-approves tools beyond Read/Grep/Glob/LS: {skill.name}")
+    manifest = load_json(package / ".claude-plugin/plugin.json")
+    icon = manifest.get("icon")
+    if not isinstance(icon, str) or not icon.startswith("./"):
+        raise VerificationError("Claude plugin.json has no icon inside the plugin")
+    icon_path = package / icon[2:]
+    if not icon_path.is_file():
+        raise VerificationError(f"Claude icon is missing: {icon}")
+    width, height = png_size(icon_path)
+    if width != height or not 512 <= width <= 2048 or icon_path.stat().st_size >= 2 * 1024 * 1024:
+        raise VerificationError(f"Claude icon must be a square PNG of 512-2048 px under 2 MB: {icon}")
+    print(f"OK Claude package ({len(discovered)} skills, {width}px icon)")
+
+
 def verify(root: Path, tag: str | None = None) -> None:
     required = [
         "CHANGELOG.md",
@@ -473,6 +510,7 @@ def verify(root: Path, tag: str | None = None) -> None:
     validate_json_files(root)
     validate_versions(root, tag)
     validate_marketplaces(root)
+    validate_claude_package(root)
     validate_agent_plugin(root)
     validate_codex_package(root)
     validate_grok_package(root)

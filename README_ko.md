@@ -11,14 +11,24 @@
 </p>
 
 <p>
-  <a href="https://discord.gg/bU7yjyH3wY"><img alt="Join the Dryforge Discord" src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=454FBF"></a>
-  <a href="https://github.com/prekuter/dryforge/stargazers"><img alt="Star on GitHub" src="https://img.shields.io/github/stars/prekuter/dryforge?style=for-the-badge&logo=github&label=Star&labelColor=3f3f46&color=18181b"></a>
+<a href="https://dryforge.ai">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/beta-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/readme/beta-light.svg">
+  <img alt="Dryforge app beta is open! Mac, free. Apply for the beta." src="assets/readme/beta-light.svg" width="100%">
+</picture>
+</a>
 </p>
 
 <p>
-  <a href="https://github.com/prekuter/dryforge/releases"><img alt="Release" src="https://img.shields.io/github/v/release/prekuter/dryforge?style=flat-square&label=release&color=3f3f46"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/prekuter/dryforge?style=flat-square&color=3f3f46"></a>
-  <a href="https://github.com/prekuter/dryforge/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/prekuter/dryforge/ci.yml?style=flat-square&label=CI"></a>
+  <a href="https://discord.gg/bU7yjyH3wY"><img alt="Join the Dryforge Discord" src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=454FBF"></a>
+  <a href="https://github.com/dryforge-ai/dryforge-plugin/stargazers"><img alt="Star on GitHub" src="https://img.shields.io/github/stars/dryforge-ai/dryforge-plugin?style=for-the-badge&logo=github&label=Star&labelColor=3f3f46&color=18181b"></a>
+</p>
+
+<p>
+  <a href="https://github.com/dryforge-ai/dryforge-plugin/releases"><img alt="Release" src="https://img.shields.io/github/v/release/dryforge-ai/dryforge-plugin?style=flat-square&label=release&color=3f3f46"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/dryforge-ai/dryforge-plugin?style=flat-square&color=3f3f46"></a>
+  <a href="https://github.com/dryforge-ai/dryforge-plugin/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/dryforge-ai/dryforge-plugin/ci.yml?style=flat-square&label=CI"></a>
 </p>
 
 <p>
@@ -32,7 +42,7 @@
 <p>
   <a href="#install-and-update">설치</a> ·
   <a href="#getting-started">시작하기</a> ·
-  <a href="https://dryforge.dev">웹사이트</a> ·
+  <a href="https://dryforge.ai">웹사이트</a> ·
   <a href="https://discord.gg/bU7yjyH3wY"><b>디스코드</b></a> ·
   <a href="./README.md">English</a> ·
   <a href="./README_zh.md">中文</a> ·
@@ -52,7 +62,7 @@
 설치:
 
 ```text
-/plugin marketplace add prekuter/dryforge
+/plugin marketplace add dryforge-ai/dryforge-plugin
 /plugin install dryforge@dryforge
 ```
 
@@ -77,7 +87,7 @@
 설치:
 
 ```text
-codex plugin marketplace add prekuter/dryforge
+codex plugin marketplace add dryforge-ai/dryforge-plugin
 codex plugin add dryforge@dryforge
 ```
 
@@ -101,7 +111,7 @@ codex plugin marketplace upgrade dryforge
 설치:
 
 ```text
-grok plugin marketplace add prekuter/dryforge
+grok plugin marketplace add dryforge-ai/dryforge-plugin
 grok plugin install dryforge
 ```
 
@@ -125,7 +135,7 @@ grok plugin update dryforge
 설치:
 
 ```text
-copilot plugin marketplace add prekuter/dryforge
+copilot plugin marketplace add dryforge-ai/dryforge-plugin
 copilot plugin install dryforge@dryforge
 ```
 
@@ -149,14 +159,14 @@ copilot plugin update dryforge
 설치:
 
 ```text
-agy plugin install https://github.com/prekuter/dryforge/tree/main/antigravity
+agy plugin install https://github.com/dryforge-ai/dryforge-plugin/tree/main/antigravity
 ```
 
 
 업데이트:
 
 ```text
-agy plugin install https://github.com/prekuter/dryforge/tree/main/antigravity
+agy plugin install https://github.com/dryforge-ai/dryforge-plugin/tree/main/antigravity
 ```
 
 
@@ -359,7 +369,7 @@ Dryforge는 부를 때만 움직이지만, 남긴 문서는 계속 쓰입니다.
 
 # 커뮤니티
 
-질문과 피드백, Dryforge로 만든 것을 나누고 싶다면 [디스코드](https://discord.gg/bU7yjyH3wY)로 오세요. 버그 제보와 변경 제안은 [GitHub Issues](https://github.com/prekuter/dryforge/issues)에 남겨 주세요.
+질문과 피드백, Dryforge로 만든 것을 나누고 싶다면 [디스코드](https://discord.gg/bU7yjyH3wY)로 오세요. 버그 제보와 변경 제안은 [GitHub Issues](https://github.com/dryforge-ai/dryforge-plugin/issues)에 남겨 주세요.
 
 # 라이선스
 
@@ -369,8 +379,8 @@ Dryforge는 부를 때만 움직이지만, 남긴 문서는 계속 쓰입니다.
 
 <div align="center">
 
-<img src="https://dryforge.dev/logo-mark.svg" width="40" height="40" alt="Dryforge">
+<img src="https://dryforge.ai/logo-mark.svg" width="40" height="40" alt="Dryforge">
 
-<sub><a href="#top">back to top</a> · <a href="https://dryforge.dev">dryforge.dev</a> · <a href="https://discord.gg/bU7yjyH3wY">Discord</a> · © 2026 prekuter · Apache-2.0</sub>
+<sub><a href="#top">back to top</a> · <a href="https://dryforge.ai">dryforge.ai</a> · <a href="https://discord.gg/bU7yjyH3wY">Discord</a> · © 2026 Dryforge · Apache-2.0</sub>
 
 </div>

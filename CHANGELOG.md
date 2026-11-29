@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.3.11 (2026-11-29)
+
+- Maintenance release; no change to the plugin
+
+## v1.3.10 (2026-11-29)
+
+- Prepared the Claude package for Anthropic's plugin directory
+- In Claude Code, edits and commands now follow your own permission settings from the first turn
+
+## v1.3.9 (2026-11-29)
+
+- Moved to the dryforge-ai organization
+- Fixed the Antigravity invocation rule so current Antigravity applies it
+
 ## v1.3.8 (2026-10-17)
 
 - Updated the Codex package to the current plugin format; older Codex versions keep working

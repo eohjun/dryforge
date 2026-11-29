@@ -1,10 +1,11 @@
 {
   "name": "dryforge",
   "description": "Intent to implementation: ready, then go.",
-  "version": "1.3.8",
+  "version": "1.3.11",
   "license": "Apache-2.0",
   "keywords": ["agent-harness", "harness", "bounded-autonomy", "plugin", "coding-agent", "claude-code", "codex", "copilot", "intent", "elicitation", "spec", "planning", "brainstorming", "verification", "autonomy"],
-  "author": { "name": "prekuter", "email": "prekuter@dryforge.dev" },
-  "homepage": "https://github.com/prekuter/dryforge",
-  "repository": "https://github.com/prekuter/dryforge"
+  "author": { "name": "Dryforge", "email": "contact@dryforge.ai", "url": "https://dryforge.ai" },
+  "homepage": "https://github.com/dryforge-ai/dryforge-plugin",
+  "repository": "https://github.com/dryforge-ai/dryforge-plugin",
+  "icon": "./assets/icon.png"
 }
